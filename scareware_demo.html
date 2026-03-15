@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scareware Demo (Safe Simulation)</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+        }
+
+        /* Fullscreen overlay */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .popup {
+            background: #200;
+            border: 3px solid red;
+            padding: 20px 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 20px red;
+        }
+
+        .popup h1 {
+            color: #ff4444;
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .popup h2 {
+            color: #ffcc00;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .popup p {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background: #ff0000;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #444;
+            color: #fff;
+        }
+
+        .demo-banner {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #00ff99;
+            border-top: 1px solid #555;
+            padding-top: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Background content (blurred to simulate lock) */
+        #content {
+            padding: 40px;
+            filter: blur(3px);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="overlay">
+        <div class="popup">
+            <h1>Critical Security Alert!</h1>
+            <h2>Your system is at HIGH RISK</h2>
+            <p>
+                Suspicious activity has been detected on this device.<br>
+                Immediate action is required to prevent data loss.
+            </p>
+            <p style="color:#ff8888;">
+                Do <strong>NOT</strong> close this window.<br>
+                Click "Fix Now" to secure your system.
+            </p>
+
+            <div class="buttons">
+                <button class="btn btn-danger" id="fixBtn">Fix Now</button>
+                <button class="btn btn-secondary" id="ignoreBtn">Ignore</button>
+            </div>
+
+            <div class="demo-banner">
+                This is a SAFE CLASSROOM DEMO - no real scan, no real threat.
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+        <h1>Scareware Demonstration Page</h1>
+        <p>
+            This is a normal page content that appears "blocked" by the fake alert.
+            In real scareware, users are pressured into clicking dangerous buttons.
+        </p>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('overlay');
+        const content = document.getElementById('content');
+        const fixBtn = document.getElementById('fixBtn');
+        const ignoreBtn = document.getElementById('ignoreBtn');
+
+        // Simulate "Fix Now" doing something dramatic but harmless
+        fixBtn.addEventListener('click', () => {
+            alert("Demo only: In real scareware, this might download malware or steal data.\n\nHere, it just closes the simulation.");
+            overlay.style.display = 'none';
+            content.style.filter = 'none';
+        });
+
+        // "Ignore" also just closes the fake alert
+        ignoreBtn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            content.style.filter = 'none';
+        });
+
+        // Show the overlay after a short delay to mimic a surprise popup
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                overlay.style.display = 'flex';
+            }, 800);
+        });
+    </script>
+</body>
+</html>
